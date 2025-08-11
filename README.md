@@ -1,3 +1,47 @@
+# Health Insurance Premium Prediction
+
+## Local Development
+
+### Backend (FastAPI)
+1. Navigate to the backend directory:
+   ```sh
+   cd backend
+   ```
+2. Run the backend server:
+   ```sh
+   uvicorn main:app --reload --host 0.0.0.0 --port 8000
+   ```
+
+### Frontend (React)
+1. Navigate to the frontend directory:
+   ```sh
+   cd frontend
+   ```
+2. Install dependencies (if not already):
+   ```sh
+   npm install
+   ```
+3. Start the frontend:
+   ```sh
+   npm start
+   ```
+
+## Docker Compose
+
+1. From the project root, run:
+   ```sh
+   docker-compose up --build
+   ```
+2. The frontend will be available at http://localhost:3000 and the backend at http://localhost:8000
+
+## Notes
+- The backend loads the trained model from `insurance_model.pkl`.
+- The `/predict` endpoint expects JSON input with: `age`, `sex`, `bmi`, `children`, `smoker`, `region`.
+- Both frontend and backend have basic validation and error handling.
+
+---
+
+Feel free to ask for further customization or deployment help!
 # Health Insurance Premium Prediction in Bangladesh
 
 This project predicts health insurance premiums for individuals in Bangladesh using multiple machine learning algorithms. The goal is to provide robust, accurate predictions to support fair pricing and informed decision-making in the Bangladeshi insurance sector.
