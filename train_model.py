@@ -7,8 +7,9 @@ from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 import joblib
 
-# Load dataset
-DATA_PATH = 'Health_insurance.csv'
+
+# Load augmented dataset
+DATA_PATH = 'Health_insurance_augmented.csv'
 df = pd.read_csv(DATA_PATH)
 
 # Features and target

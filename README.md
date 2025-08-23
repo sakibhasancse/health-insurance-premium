@@ -53,8 +53,6 @@ This project predicts health insurance premiums for individuals in Bangladesh us
 ## Algorithms Implemented
 1. **Linear Regression** (Baseline)
 2. **Random Forest Regressor**
-3. **Gradient Boosting Regressor**
-4. **Neural Network Regressor**
 
 ## Steps
 1. Data preprocessing and feature engineering
@@ -71,11 +69,4 @@ This project predicts health insurance premiums for individuals in Bangladesh us
 ## Results
 - The notebook compares all models and shows which is most robust for the Bangladeshi context.
 
-## Research Paper
-See `docs/research_paper.md` for a detailed research report.
-
----
-
-**Author:** Your Name
-**Date:** August 2025
 # health-insurance-premium
