@@ -42,4 +42,32 @@ A Random Forest Regressor is used, wrapped in a pipeline with preprocessing (sca
 - Engineer new features (e.g., BMI categories)
 
 ---
+
+## Packages and Methods Used
+
+### What packages are used for training the random forest model?
+1. **Pandas**: For data manipulation and preprocessing.
+2. **NumPy**: For numerical operations.
+3. **Scikit-learn**: For splitting the dataset, training the model, and evaluating performance.
+4. **Matplotlib/Seaborn**: For data visualization during exploratory data analysis (EDA).
+
+### How do these packages work together?
+1. **Data Preprocessing**:
+   - Pandas is used to clean and preprocess the dataset (e.g., handling missing values, encoding categorical variables).
+   - NumPy is used for numerical transformations and calculations.
+2. **Model Training**:
+   - Scikit-learn's `RandomForestRegressor` is used to train the model on the training data.
+3. **Evaluation**:
+   - Scikit-learn provides metrics like R², MAE, MSE, and RMSE to evaluate model performance.
+4. **Visualization**:
+   - Matplotlib and Seaborn are used to visualize feature importance, distributions, and residuals.
+
+### How does the training process work?
+1. The dataset is split into training and testing sets using Scikit-learn's `train_test_split`.
+2. The `RandomForestRegressor` model is trained on the training set using the `fit` method.
+3. Predictions are made on both the training and testing sets using the `predict` method.
+4. Evaluation metrics are calculated to assess the model's performance.
+5. Feature importance is analyzed to understand the contribution of each feature to the predictions.
+
+---
 For more, see the code and README or ask your data scientist!

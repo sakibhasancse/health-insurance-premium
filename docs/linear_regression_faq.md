@@ -108,4 +108,34 @@ Use linear regression when:
 
 ---
 
+## Packages and Methods Used
+
+### What packages are used for training the linear regression model?
+1. **Pandas**: For data manipulation and preprocessing.
+2. **NumPy**: For numerical operations.
+3. **Scikit-learn**: For splitting the dataset, training the model, and evaluating performance.
+4. **Statsmodels**: For detailed statistical summaries of the model.
+5. **Matplotlib/Seaborn**: For data visualization during exploratory data analysis (EDA).
+
+### How do these packages work together?
+1. **Data Preprocessing**:
+   - Pandas is used to clean and preprocess the dataset (e.g., handling missing values, encoding categorical variables).
+   - NumPy is used for numerical transformations and calculations.
+2. **Model Training**:
+   - Scikit-learn's `LinearRegression` is used to fit the model to the training data.
+   - Statsmodels' `OLS` is used to provide a detailed summary of the model, including p-values and confidence intervals.
+3. **Evaluation**:
+   - Scikit-learn provides metrics like R², MAE, MSE, and RMSE to evaluate model performance.
+4. **Visualization**:
+   - Matplotlib and Seaborn are used to visualize distributions, correlations, and residuals to validate model assumptions.
+
+### How does the training process work?
+1. The dataset is split into training and testing sets using Scikit-learn's `train_test_split`.
+2. The `LinearRegression` model is trained on the training set using the `fit` method.
+3. Predictions are made on both the training and testing sets using the `predict` method.
+4. Evaluation metrics are calculated to assess the model's performance.
+5. Statsmodels' `OLS` is used to generate a detailed statistical summary of the model.
+
+---
+
 For further questions, refer to the `health-insurance-lr-research.ipynb` notebook or consult the project documentation.
