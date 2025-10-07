@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { adminAPI } from "../../services/api";
 import LoadingSpinner from "../LoadingSpinner";
+import { Link } from "react-router-dom";
 
 const PredictionManagement = () => {
   const [predictions, setPredictions] = useState([]);
@@ -183,6 +184,9 @@ const PredictionManagement = () => {
                   <button onClick={exportToCSV} className="admin-btn">
                     📥 Export CSV
                   </button>
+                  <Link to="/dashboard" className="btn btn-primary">
+                    Dashboard
+                  </Link>
                 </div>
               </div>
             </div>

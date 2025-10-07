@@ -2,42 +2,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { predictionsAPI } from "../services/api";
-// import { toast } from "react-toastify"; // Temporarily disabled due to React 19 compatibility
 import LoadingSpinner from "../components/LoadingSpinner";
 import "./PredictionForm.css";
-
-// Simple notification function to replace toast
-const showNotification = (message, type = "info") => {
-  console.log(`📢 ${type.toUpperCase()}: ${message}`);
-
-  // Create a simple notification div
-  const notification = document.createElement("div");
-  notification.textContent = message;
-  notification.style.cssText = `
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 12px 24px;
-    border-radius: 4px;
-    color: white;
-    font-weight: 500;
-    z-index: 9999;
-    max-width: 300px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    background-color: ${
-      type === "error" ? "#dc3545" : type === "success" ? "#28a745" : "#007bff"
-    };
-  `;
-
-  document.body.appendChild(notification);
-
-  // Remove after 5 seconds
-  setTimeout(() => {
-    if (notification.parentNode) {
-      notification.parentNode.removeChild(notification);
-    }
-  }, 5000);
-};
+import { toast } from "react-toastify";
 
 const PredictionForm = () => {
   const [formData, setFormData] = useState({
@@ -52,20 +19,6 @@ const PredictionForm = () => {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
-
-  // Test notifications on component mount
-  React.useEffect(() => {
-    console.log("🔧 PredictionForm component mounted");
-    try {
-      // Small delay to ensure DOM is ready
-      setTimeout(() => {
-        console.log("📢 Testing notification on mount...");
-        showNotification("Prediction form loaded successfully!", "info");
-      }, 100);
-    } catch (error) {
-      console.error("❌ Notification test failed on mount:", error);
-    }
-  }, []);
 
   // Form validation
   const validateForm = () => {
@@ -126,25 +79,8 @@ const PredictionForm = () => {
     console.log("🚀 Form submission started");
     e.preventDefault();
 
-    // Test notification immediately
-    try {
-      showNotification("Testing notification functionality...", "info");
-      console.log("✅ Notification test successful");
-    } catch (notificationError) {
-      console.error("❌ Notification error:", notificationError);
-      alert("Notification error: " + notificationError.message);
-    }
-
-    console.log("📝 Form data:", formData);
-
     if (!validateForm()) {
-      console.log("❌ Form validation failed");
-      try {
-        showNotification("Please correct the errors in the form", "error");
-      } catch (e) {
-        console.error("Notification error:", e);
-        alert("Please correct the errors in the form");
-      }
+      toast.error("Please correct the errors in the form");
       return;
     }
 
@@ -173,12 +109,7 @@ const PredictionForm = () => {
       console.log("🔍 API Response:", response);
 
       if (!response.prediction_id) {
-        try {
-          showNotification("API response missing prediction_id", "error");
-        } catch (e) {
-          console.error("Notification error:", e);
-          alert("API response missing prediction_id");
-        }
+        toast.error("API response missing prediction_id");
         console.error("Missing prediction_id in response:", response);
         return;
       }
@@ -188,15 +119,7 @@ const PredictionForm = () => {
         `/prediction/${response.prediction_id}`
       );
 
-      try {
-        showNotification(
-          "Neural network prediction completed successfully!",
-          "success"
-        );
-      } catch (e) {
-        console.error("Notification error:", e);
-        alert("Neural network prediction completed successfully!");
-      }
+      toast.error("Neural network prediction completed successfully!");
 
       navigate(`/prediction/${response.prediction_id}`, {
         state: { prediction: response },
@@ -215,12 +138,7 @@ const PredictionForm = () => {
         error.message ||
         "Failed to generate prediction";
 
-      try {
-        showNotification(errorMessage, "error");
-      } catch (e) {
-        console.error("Notification error:", e);
-        alert(errorMessage);
-      }
+      alert.error(errorMessage);
     } finally {
       setIsSubmitting(false);
       console.log("🏁 Form submission completed");
@@ -395,13 +313,6 @@ const PredictionForm = () => {
               <div>
                 <strong>Neural Network</strong>
                 <p>Advanced deep learning model with multiple hidden layers</p>
-              </div>
-            </div>
-            <div className="ai-feature">
-              <span className="ai-icon">📊</span>
-              <div>
-                <strong>86.5% Accuracy</strong>
-                <p>Trained on comprehensive health insurance data</p>
               </div>
             </div>
             <div className="ai-feature">

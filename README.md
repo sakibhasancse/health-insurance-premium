@@ -165,10 +165,5 @@ docker-compose -f docker-compose.dev.yml up --build
 
 See [DOCKER.md](DOCKER.md) for detailed Docker setup and deployment guide.
 
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
 
 **Built with ❤️ for transparent, explainable health insurance predictions**

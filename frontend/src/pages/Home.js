@@ -2,7 +2,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
-import AuthTestSimple from "../components/AuthTestSimple";
 import "./Home.css";
 
 const Home = () => {
@@ -14,7 +13,7 @@ const Home = () => {
         <div className="hero-content">
           <h1>HealthInsure AI</h1>
           <p className="hero-subtitle">
-            Research-Grade Health Insurance Premium Prediction Platform
+            Health Insurance Premium Prediction Platform
           </p>
           <p className="hero-description">
             Get accurate insurance premium predictions using advanced machine
@@ -49,8 +48,8 @@ const Home = () => {
               <div className="feature-icon">🤖</div>
               <h3>Advanced ML Models</h3>
               <p>
-                Random Forest and XGBoost models with explainable AI using SHAP
-                and LIME
+                Random Forest and neural network models with explainable AI
+                using SHAP and LIME
               </p>
             </div>
 
@@ -124,13 +123,6 @@ const Home = () => {
             </div>
           </div>
         </div>
-
-        {/* Add test component for debugging */}
-        {!isAuthenticated && (
-          <section className="test-section">
-            <AuthTestSimple />
-          </section>
-        )}
       </section>
     </div>
   );

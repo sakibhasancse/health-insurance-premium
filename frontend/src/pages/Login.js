@@ -122,7 +122,7 @@ const Login = () => {
 
           <button
             type="submit"
-            className="auth-button primary"
+            className="auth-submit-btn"
             disabled={isSubmitting}
           >
             {isSubmitting ? "Signing In..." : "Sign In"}

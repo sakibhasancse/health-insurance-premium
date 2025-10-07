@@ -192,6 +192,9 @@ const History = () => {
           <Link to="/predict" className="btn btn-primary">
             ➕ New Prediction
           </Link>
+          <Link to="/dashboard" className="btn btn-primary">
+            Dashboard
+          </Link>
         </div>
       </div>
 
