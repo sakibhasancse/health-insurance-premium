@@ -1,110 +1,138 @@
+// Main App component with routing
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
+import { AuthProvider } from "./contexts/AuthContext";
+import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
+import ErrorBoundary from "./components/ErrorBoundary";
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import DashboardSimple from "./pages/DashboardSimple";
+import PredictionForm from "./pages/PredictionForm";
+import PredictionResult from "./pages/PredictionResult";
+import History from "./pages/History";
+import HealthRisk from "./pages/HealthRisk";
+import Profile from "./pages/Profile";
+import AdminDashboard from "./pages/AdminDashboard";
+import "react-toastify/dist/ReactToastify.css";
+import "./App.css";
 
-import React, { useState } from 'react';
-import './App.css';
+// Simple redirect component to replace Navigate
+const RedirectHome = () => {
+  React.useEffect(() => {
+    window.location.replace("/");
+  }, []);
+  return <div>Redirecting...</div>;
+};
 
 function App() {
-  const [form, setForm] = useState({
-    age: '',
-    sex: '',
-    bmi: '',
-    children: '',
-    smoker: '',
-    region: ''
-  });
-  const [result, setResult] = useState(null);
-  const [error, setError] = useState('');
-
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const validate = () => {
-    if (!form.age || isNaN(form.age) || form.age < 0 || form.age > 120) return 'Invalid age';
-    if (!form.sex || !['male', 'female'].includes(form.sex.toLowerCase())) return 'Invalid sex';
-    if (!form.bmi || isNaN(form.bmi) || form.bmi < 10 || form.bmi > 60) return 'Invalid BMI';
-    if (!form.children || isNaN(form.children) || form.children < 0 || form.children > 10) return 'Invalid children';
-    if (!form.smoker || !['yes', 'no'].includes(form.smoker.toLowerCase())) return 'Invalid smoker status';
-    if (!form.region) return 'Region required';
-    return '';
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
-    setResult(null);
-    const err = validate();
-    if (err) {
-      setError(err);
-      return;
-    }
-    try {
-      const res = await fetch('http://localhost:8000/predict', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          age: Number(form.age),
-          sex: form.sex,
-          bmi: Number(form.bmi),
-          children: Number(form.children),
-          smoker: form.smoker,
-          region: form.region
-        })
-      });
-      if (!res.ok) throw new Error('Prediction failed');
-      const data = await res.json();
-      setResult(data.predicted_charge);
-    } catch (err) {
-      setError('Error: ' + err.message);
-    }
-  };
-
   return (
-    <div className="App">
-      <h2 style={{ marginBottom: '1rem' }}>Insurance Premium Predictor</h2>
-      <form onSubmit={handleSubmit} className="predict-form">
-        <div className="form-group">
-          <label>Age</label>
-          <input name="age" type="number" min="1" max="150" value={form.age} onChange={handleChange} required />
+    <Router>
+      <AuthProvider>
+        <div className="App">
+          {/* <Navbar /> */}
+          <main className="main-content">
+            <Routes>
+              {/* Public routes */}
+              <Route path="/" element={<Home />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+
+              {/* Protected routes */}
+              <Route
+                path="/dashboard"
+                element={
+                  <ProtectedRoute>
+                    <Dashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/dashboard-simple"
+                element={
+                  <ProtectedRoute>
+                    <DashboardSimple />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/predict"
+                element={
+                  <ErrorBoundary>
+                    <ProtectedRoute>
+                      <PredictionForm />
+                    </ProtectedRoute>
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/prediction/:id"
+                element={
+                  <ErrorBoundary>
+                    <ProtectedRoute>
+                      <PredictionResult />
+                    </ProtectedRoute>
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/history"
+                element={
+                  <ProtectedRoute>
+                    <History />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/health-risk"
+                element={
+                  <ProtectedRoute>
+                    <HealthRisk />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute>
+                    <Profile />
+                  </ProtectedRoute>
+                }
+              />
+
+              {/* Admin routes */}
+              <Route
+                path="/admin/*"
+                element={
+                  <ProtectedRoute adminOnly={true}>
+                    <AdminDashboard />
+                  </ProtectedRoute>
+                }
+              />
+
+              {/* Catch all route */}
+              <Route path="*" element={<RedirectHome />} />
+            </Routes>
+          </main>
+
+          {/* Toast notifications */}
+          <ToastContainer
+            position="top-right"
+            autoClose={5000}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick
+            rtl={false}
+            pauseOnFocusLoss
+            draggable
+            pauseOnHover
+          />
         </div>
-        <div className="form-group">
-          <label>Sex</label>
-          <select name="sex" value={form.sex} onChange={handleChange} required>
-            <option value="">Select</option>
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-          </select>
-        </div>
-        <div className="form-group">
-          <label>BMI</label>
-          <input name="bmi" type="number" step="0.1" min="10" max="60" value={form.bmi} onChange={handleChange} required />
-        </div>
-        <div className="form-group">
-          <label>Children</label>
-          <input name="children" type="number" min="0" max="30" value={form.children} onChange={handleChange} required />
-        </div>
-        <div className="form-group">
-          <label>Smoker</label>
-          <select name="smoker" value={form.smoker} onChange={handleChange} required>
-            <option value="">Select</option>
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-          </select>
-        </div>
-        <div className="form-group">
-          <label>Region/State</label>
-          <select name="region" value={form.region} onChange={handleChange} required>
-            <option value="">Select</option>
-            <option value="southwest">Southwest</option>
-            <option value="southeast">Southeast</option>
-            <option value="northwest">Northwest</option>
-            <option value="northeast">Northeast</option>
-          </select>
-        </div>
-        <button type="submit" className="predict-btn">Predict</button>
-      </form>
-      {error && <div className="error-msg">{error}</div>}
-      {result !== null && <div className="result-msg">Predicted Charge: <b>${result.toFixed(2)}</b></div>}
-    </div>
+      </AuthProvider>
+    </Router>
   );
 }
 

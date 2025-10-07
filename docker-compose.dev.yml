@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  backend-dev:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+      - ./insurance_model.pkl:/app/insurance_model.pkl
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FLASK_APP=app
+      - FLASK_ENV=development
+      - FLASK_DEBUG=True
+      - DATABASE_URL=sqlite:////app/data/health_insurance.db
+      - JWT_SECRET_KEY=dev-secret-key
+      - ADMIN_EMAIL=admin@healthinsurance.com
+      - ADMIN_PASSWORD=admin123
+      - FRONTEND_URL=http://localhost:3000
+    networks:
+      - health-insurance-network
+    command: >
+      sh -c "chmod 777 /app/data && python app.py"
+
+  frontend-dev:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000/api
+      - CHOKIDAR_USEPOLLING=true
+    depends_on:
+      - backend-dev
+    networks:
+      - health-insurance-network
+    stdin_open: true
+    tty: true
+
+networks:
+  health-insurance-network:
+    driver: bridge

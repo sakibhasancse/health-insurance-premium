@@ -1,16 +1,44 @@
 version: '3.8'
+
 services:
   backend:
     build: ./backend
     ports:
-      - "8000:8000"
+      - "5000:5000"
     volumes:
       - ./insurance_model.pkl:/app/insurance_model.pkl
+      - ./data:/app/data
     environment:
       - PYTHONUNBUFFERED=1
+      - FLASK_APP=app
+      - FLASK_ENV=production
+      - DATABASE_URL=sqlite:///app/data/health_insurance.db
+      - JWT_SECRET_KEY=docker-production-secret-key-change-me
+      - ADMIN_EMAIL=admin@healthinsurance.com
+      - ADMIN_PASSWORD=admin123
+      - FRONTEND_URL=http://localhost:3000
+    networks:
+      - health-insurance-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/auth/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
   frontend:
     build: ./frontend
     ports:
       - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000/api
+      - GENERATE_SOURCEMAP=false
+    depends_on:
+      - backend
+    networks:
+      - health-insurance-network
     stdin_open: true
     tty: true
+
+networks:
+  health-insurance-network:
+    driver: bridge

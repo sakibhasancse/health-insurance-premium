@@ -1,72 +1,174 @@
-# Health Insurance Premium Prediction
+# Health Insurance Prediction Platform
 
-## Local Development
+A comprehensive, research-grade health insurance prediction platform built with Flask backend and React frontend.
 
-### Backend (FastAPI)
-1. Navigate to the backend directory:
-   ```sh
+## 🏗️ Project Overview
+
+This platform expands a simple health insurance prediction model into a full-featured research platform with:
+
+- **Multi-model ML Pipeline**: Random Forest, XGBoost with explainable AI (SHAP/LIME)
+- **JWT Authentication**: Role-based access control (user/admin)  
+- **Modern React Frontend**: Responsive UI with routing and state management
+- **RESTful APIs**: Comprehensive backend with prediction, admin, and ML services
+- **Database Integration**: SQLAlchemy ORM with SQLite (easily configurable to MySQL/PostgreSQL)
+- **Admin Dashboard**: User management, analytics, and model monitoring
+
+## 🛠️ Technology Stack
+
+### Backend
+- **Framework**: Flask 3.1.2
+- **Database**: SQLAlchemy 3.1.1 (SQLite/MySQL/PostgreSQL)
+- **Authentication**: JWT-Extended 4.7.1
+- **ML Stack**: 
+  - scikit-learn 1.3.2 (Random Forest)
+  - XGBoost 2.0.1 (Gradient Boosting)
+  - SHAP 0.42.1 (Global explainability)
+  - LIME 0.2.0.1 (Local explanations)
+- **API**: Flask-CORS for cross-origin requests
+
+### Frontend  
+- **Framework**: React 19.1.1
+- **Routing**: React Router 6.8.0
+- **HTTP Client**: Axios 1.6.0
+- **State Management**: React Context + useReducer
+- **Styling**: Custom CSS with responsive design
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Python 3.8+ 
+- Node.js 16+
+- npm or yarn
+
+### Backend Setup
+
+1. **Navigate to backend directory**:
+   ```bash
    cd backend
    ```
-2. Run the backend server:
-   ```sh
-   uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+2. **Install Python dependencies**:
+   ```bash
+   pip install flask flask-sqlalchemy flask-cors flask-jwt-extended scikit-learn pandas numpy xgboost shap lime python-dotenv werkzeug Flask-Migrate bcrypt
    ```
 
-### Frontend (React)
-1. Navigate to the frontend directory:
-   ```sh
+3. **Start Flask server**:
+   ```bash
+   python app.py
+   ```
+   Backend will run on `http://localhost:5000`
+
+### Frontend Setup
+
+1. **Navigate to frontend directory**:
+   ```bash
    cd frontend
    ```
-2. Install dependencies (if not already):
-   ```sh
+
+2. **Install Node.js dependencies**:
+   ```bash
    npm install
    ```
-3. Start the frontend:
-   ```sh
+
+3. **Start React development server**:
+   ```bash
    npm start
    ```
+   Frontend will run on `http://localhost:3000`
 
-## Docker Compose
+## 🔑 API Endpoints
 
-1. From the project root, run:
-   ```sh
-   docker-compose up --build
-   ```
-2. The frontend will be available at http://localhost:3000 and the backend at http://localhost:8000
+### Authentication
+- `POST /api/auth/register` - User registration
+- `POST /api/auth/login` - User login
+- `GET /api/auth/profile` - Get user profile
 
-## Notes
-- The backend loads the trained model from `insurance_model.pkl`.
-- The `/predict` endpoint expects JSON input with: `age`, `sex`, `bmi`, `children`, `smoker`, `region`.
-- Both frontend and backend have basic validation and error handling.
+### Predictions
+- `POST /api/predictions/predict` - Generate insurance prediction
+- `GET /api/predictions/history` - Get user's prediction history
+
+### Machine Learning
+- `POST /api/ml/explain` - Get model explanations (SHAP/LIME)
+- `GET /api/ml/models` - List available ML models
+
+### Admin
+- `GET /api/admin/users` - List all users
+- `GET /api/admin/stats` - Platform statistics
+
+## 🎯 Features
+
+### ✅ Completed
+- **Backend Architecture**: Complete Flask app with modular structure
+- **Database Models**: User and Prediction models with relationships
+- **JWT Authentication**: Registration, login, role-based access
+- **ML Service**: Multi-model pipeline with Random Forest & XGBoost
+- **Explainable AI**: SHAP global explanations, LIME local explanations  
+- **RESTful APIs**: Comprehensive endpoints for all operations
+- **React Frontend**: Component structure with routing and authentication
+- **Responsive Design**: Mobile-friendly CSS with utility classes
+
+### 🔄 In Progress  
+- **Prediction Form**: Enhanced input validation and UX
+- **Results Visualization**: Charts and explainability dashboards
+- **Admin Dashboard**: User management and analytics interface
+
+## 🔒 Security Features
+
+- **Password Hashing**: bcrypt with salt
+- **JWT Tokens**: Secure authentication with expiration
+- **CORS Protection**: Configured for frontend domain
+- **Role-Based Access**: Admin vs user permissions
+
+## 📊 Machine Learning Pipeline
+
+### Models
+1. **Random Forest**: Baseline ensemble model with feature importance
+2. **XGBoost**: Gradient boosting with hyperparameter optimization
+
+### Explainability
+- **SHAP Values**: Global model explanations and feature impact
+- **LIME Explanations**: Local instance-level explanations  
+- **Feature Importance**: Model-agnostic importance rankings
+- **Confidence Intervals**: Prediction uncertainty quantification
+
+## 🚀 Deployment
+
+### Development
+- Frontend: `npm start` (http://localhost:3000)
+- Backend: `python app.py` (http://localhost:5000)
+
+### Docker Deployment
+
+#### Production (Recommended)
+```bash
+# Build and start production containers
+docker-compose up --build -d
+
+# Access the application
+# Frontend: http://localhost:3000
+# Backend API: http://localhost:5000
+# Health Check: http://localhost:5000/api/auth/health
+```
+
+#### Development with Docker
+```bash
+# Start development environment with hot reload
+docker-compose -f docker-compose.dev.yml up --build
+```
+
+#### Docker Features
+- **Multi-stage builds** for optimized production images
+- **Health checks** for container monitoring  
+- **Volume persistence** for data and development
+- **Network isolation** for security
+- **Environment configuration** for different deployment stages
+
+See [DOCKER.md](DOCKER.md) for detailed Docker setup and deployment guide.
+
+## 📄 License
+
+This project is licensed under the MIT License.
 
 ---
 
-Feel free to ask for further customization or deployment help!
-# Health Insurance Premium Prediction in Bangladesh
-
-This project predicts health insurance premiums for individuals in Bangladesh using multiple machine learning algorithms. The goal is to provide robust, accurate predictions to support fair pricing and informed decision-making in the Bangladeshi insurance sector.
-
-## Dataset
-- The dataset contains demographic and health-related information (age, sex, BMI, children, smoker, region, charges).
-- Data is assumed to be representative of the Bangladeshi population.
-
-## Algorithms Implemented
-1. **Linear Regression** (Baseline)
-2. **Random Forest Regressor**
-
-## Steps
-1. Data preprocessing and feature engineering
-2. Model training and evaluation
-3. Model comparison using MSE and R²
-
-## How to Run
-1. Install requirements:
-   ```bash
-   pip install pandas scikit-learn
-   ```
-2. Run the notebook `health-insurance-price-predict-linear-regression.ipynb` step by step.
-
-## Results
-- The notebook compares all models and shows which is most robust for the Bangladeshi context.
-
-# health-insurance-premium
+**Built with ❤️ for transparent, explainable health insurance predictions**
